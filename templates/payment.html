@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Payment - Payment Gateway</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar h1 {
+            font-size: 24px;
+        }
+        
+        .navbar a {
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .navbar a:hover {
+            background: transparent;
+            color: white;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .payment-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .card-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .security-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            border: 1px solid #bbf7d0;
+            font-size: 13px;
+            color: #166534;
+        }
+        
+        .test-cards {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef3c7;
+            border-radius: 8px;
+            border: 1px solid #fde047;
+            font-size: 12px;
+        }
+        
+        .test-cards h3 {
+            color: #854d0e;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .test-cards p {
+            margin: 5px 0;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>💳 Payment Gateway</h1>
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </div>
+    
+    <div class="container">
+        <div class="payment-card">
+            <h2>Make Payment</h2>
+            <p class="subtitle">Enter your payment details securely</p>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="amount">💰 Amount (USD)</label>
+                    <input type="number" id="amount" name="amount" placeholder="Enter amount" min="1" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card_name">👤 Cardholder Name</label>
+                    <input type="text" id="card_name" name="card_name" placeholder="Enter name on card" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card_number">💳 Card Number</label>
+                    <input type="text" id="card_number" name="card_number" placeholder="1234 5678 9012 3456" maxlength="16" required>
+                </div>
+                
+                <div class="card-details">
+                    <div class="form-group">
+                        <label for="expiry">📅 Expiry Date</label>
+                        <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">🔒 CVV</label>
+                        <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                
+                <button type="submit">💳 Process Payment</button>
+            </form>
+            
+            <div class="security-info">
+                🔒 <strong>Secure Payment:</strong> All transactions are encrypted with SSL/TLS technology.
+                Your payment information is safe and secure.
+            </div>
+            
+            <div class="test-cards">
+                <h3>⚠️ Test Mode - Use Any Card Details</h3>
+                <p>This is a demo application. You can use any card number for testing.</p>
+                <p><strong>Example:</strong> 4111 1111 1111 1111</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
